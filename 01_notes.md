@@ -151,3 +151,10 @@ function handleIncrement() {
 ```
 - here the function updater is used when the next state depends on the previous state 
 - else use the direct update
+
+## NOTE FOR INHERITED STATES
+
+- when a state is inherited, and we try to change it in the component side,, 
+- it generally is a bad practice and tends to fail or create a sense of conflict among the components
+
+- so we try to change the states from the app section directly (to have a unified source of truth)
