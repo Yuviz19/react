@@ -9,13 +9,19 @@ export default function Main() {
   });
   const [allMemes, setAllMemes] = useState([]);
 
+  function getMemeImage() {
+    const randomInd = Math.floor(Math.random() * allMemes.length);
+    const memeObj = allMemes[randomInd];
+    setMeme({ topText: "", bottomText: "", imgUrl: memeObj.url });
+  }
+
   useEffect(() => {
     fetch("https://api.imgflip.com/get_memes")
       .then(res => res.json())
       .then(data => {
         setAllMemes(data.data.memes)
       })
-  }, [])
+  }, []);
 
   function handleChange(event) {
     const { value, name } = event.currentTarget;
@@ -43,7 +49,7 @@ export default function Main() {
             name="bottomText"
           />
         </label>
-        <button onClick={}>Get a new meme image 🖼</button>
+        <button onClick={getMemeImage}>Get a new meme image 🖼</button>
         <Meme src={meme.imgUrl} topText={meme.topText} bottomText={meme.bottomText} />
       </div>
     </main>
