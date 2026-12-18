@@ -1,10 +1,13 @@
-import { useState, useCallback, useEffect } from "react";
+import { useState, useCallback, useEffect, useRef } from "react";
 
 export default function App() {
   const [length, setLength] = useState(8);
   const [numbers, setNumbers] = useState(false);
   const [chars, setChars] = useState(false);
-  const [password, setPassword] = useState(() => {})
+  const [password, setPassword] = useState("");
+
+  // ref hook
+  const passwordRef = useRef(null);
 
   const generatePassword = useCallback(() => {
     let pass = "";
@@ -24,19 +27,20 @@ export default function App() {
     generatePassword()
   }, [generatePassword]);
 
-  const copyPassword = async () => {
+  const copyPassword = useCallback(async () => {
+    passwordRef.current.select();
     try {
       await navigator.clipboard.writeText(password);
       alert("Password Copied");
     } catch (err) {
       alert("Unable to copy text");
     }
-  }
+  }, []);
 
   return (
     <main className="mainContainer">
       <h1>Password Generator</h1>
-      <input type="text" value={password} placeholder="Password" className="passInput" readOnly/>
+      <input type="text" ref={passwordRef} value={password} placeholder="Password" className="passInput" readOnly/>
       <button onClick={copyPassword}>Copy</button>
 
       <div className="inputFields">
