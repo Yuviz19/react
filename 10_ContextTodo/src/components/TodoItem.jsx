@@ -15,7 +15,9 @@ function TodoItem({ todo }) {
   };
 
   return (
-    <div className={`todo-item${todo.isComplete ? " todo-item--complete" : ""}`}>
+    <div
+      className={`todo-item${todo.isComplete ? " todo-item--complete" : ""}`}
+    >
       <input
         type="checkbox"
         checked={todo.isComplete}
@@ -43,10 +45,7 @@ function TodoItem({ todo }) {
         {isTodoEditable ? "📁" : "✏️"}
       </button>
       {/* Delete Todo Button */}
-      <button
-        className="todo-item__action"
-        onClick={() => deleteTask(todo.id)}
-      >
+      <button className="todo-item__action" onClick={() => deleteTask(todo.id)}>
         ❌
       </button>
     </div>
